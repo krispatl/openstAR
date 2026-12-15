@@ -1,8 +1,14 @@
+[![Constellation Labs · Espronceda Institute of Art & Culture · Generalitat de Catalunya, Departament de Cultura](docs/media/institutions.png)](https://www.espronceda.net/constellation-lab/)
+
 # openstAR
 
-**An open-source WebAR studio for artists and creators, by Constellation Labs at Espronceda.**
+**An open-source WebAR studio for artists and creators, by Constellation Labs at [Espronceda](https://www.espronceda.net/).**
 
 Place a sculpture on a poster, animate a print, or make an exhibition invitation come alive. Quick Studio processes artwork locally. Advanced Studio uploads project assets to your own server.
+
+![Solar Knot print beside front and side views of the rotating sculpture](docs/media/solar-knot.gif)
+
+**Solar Knot** · The side view shows how far the sculpture floats above the print. [See the simulated camera test](docs/tracking.jpg).
 
 **[Experimental R&D report and evidence](docs/research.md)** · **[Scene format](advanced/docs/manifest.md)** · **[MIT license](LICENSE)**
 
