@@ -1,4 +1,6 @@
-[![Constellation Labs · Espronceda Institute of Art & Culture · Generalitat de Catalunya, Departament de Cultura](docs/media/institutions.png)](https://www.espronceda.net/constellation-lab/)
+**English** · [Català](README.ca.md)
+
+[![Laboratori Constel·lació (Constellation Labs) · Espronceda Institute of Art & Culture · Generalitat de Catalunya, Departament de Cultura](docs/media/institutions.png)](https://www.espronceda.net/constellation-lab/)
 
 # openstAR
 
