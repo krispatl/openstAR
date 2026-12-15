@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>openstAR • WebAR Studio</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><b>✳</b> openstAR <span>WebAR Studio</span></strong>
+    <nav>
+      <button id="open">Open ZIP</button
+      ><button id="export">Export site ↗</button>
+    </nav>
+  </header>
+  <main>
+    <section id="stage">
+      <div class="top">
+        <small>● &nbsp; SCENE PREVIEW</small
+        ><button id="view">Side view</button>
+      </div>
+      <div id="space"></div>
+      <footer>Drag to position &nbsp; · &nbsp; Pinch or scroll to size</footer>
+    </section>
+    <aside>
+      <small>PROJECT</small
+      ><input
+        id="title"
+        aria-label="Project title"
+        maxlength="60"
+        value="Solar Knot"
+      />
+      <div class="line">
+        <h2>01 &nbsp; Image target</h2>
+        <button id="print">Save print ↓</button>
+      </div>
+      <button id="pick" class="asset">
+        <img id="thumb" alt="" /><span
+          >Replace print<em>JPG / PNG · center crop 3∶4</em></span
+        >＋
+      </button>
+      <div class="line">
+        <h2>02 &nbsp; Artwork</h2>
+        <button id="reset">Reset pose</button>
+      </div>
+      <button id="model" class="asset">
+        <b>◇</b><span id="label">Solar knot<em>Replace with GLB</em></span
+        >＋
+      </button>
+      <div id="controls"></div>
+      <label><input type="checkbox" id="spin" /> Slow spin</label
+      ><label><input type="checkbox" id="play" checked /> Play animation</label>
+      <p id="status" role="status">
+        Export a ZIP to save your work or publish it.
+      </p>
+      <details>
+        <summary>How to publish</summary>
+        Save the print and display it flat. Unzip the exported site and upload
+        its contents to an HTTPS host such as Cloudflare Pages. Open the link on
+        a phone, tap Start AR and scan the print. Reopen the ZIP here to edit.
+      </details>
+      <p>
+        Constellation Labs at Espronceda<br />Built with 8th Wall ·
+        <a href="licenses.txt">Licenses</a>
+      </p>
+    </aside>
+  </main>
+  <input type="file" id="file" hidden />
+  <script src="editor.js"></script>
+</html>

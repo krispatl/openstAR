@@ -1,0 +1,19 @@
+{
+  "name": "openstar",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Constellation Labs at Espronceda",
+  "scripts": {
+    "start": "node build.mjs --serve",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@8thwall/engine": "0.1.0",
+    "fflate": "0.8.2",
+    "three": "0.158.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
