@@ -33,3 +33,11 @@ This first release supports one planar target and one artwork per scene. It uses
 For a smoke test change the title and size, export, reopen the archive and check that both values survive. Serve the exported site independently, scan the saved print, then move it out of frame and back. Check the first animation and camera permission recovery on your target devices.
 
 The editor and example are MIT licensed. Third-party notices ship in licenses.txt. Your own artwork retains its own rights. This independent project is not affiliated with Niantic Spatial.
+
+## Publish from your own server
+
+Run `npm run publish-site` and open http://127.0.0.1:4180. The local publisher writes a new session key to data/session-key on startup unless you set ADMIN_TOKEN. Enter the key and a URL slug in Publish & share. Publishing again at the same slug replaces the live version. Unpublish removes the link but retains revision files on disk. Save an editable ZIP separately.
+
+For public use, run behind an HTTPS reverse proxy with persistent DATA_DIR and a strong ADMIN_TOKEN. Bind HOST and PORT explicitly for your environment. This is a single-operator publisher. Anyone with the key can replace any project. Published assets are public. The server serves its own player and ignores uploaded scripts. The static editor also makes downloadable QR codes from a URL you provide.
+
+ZIPs include manifest.json, print.json and art.glb for exchange with the advanced studio. The original project.json remains editable here. A parent transform converts height units to width units and a child transform preserves the fitted model origin. Open older ZIPs and export once to upgrade them.

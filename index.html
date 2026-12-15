@@ -50,6 +50,37 @@
       <div id="controls"></div>
       <label><input type="checkbox" id="spin" /> Slow spin</label
       ><label><input type="checkbox" id="play" checked /> Play animation</label>
+      <div class="line"><h2>03 &nbsp; Publish &amp; share</h2></div>
+      <div id="publisher" hidden>
+        <input
+          id="slug"
+          placeholder="exhibition-name"
+          aria-label="URL slug"
+          maxlength="60"
+        />
+        <input
+          id="key"
+          type="password"
+          placeholder="Publisher key"
+          autocomplete="off"
+          aria-label="Publisher key"
+        />
+        <button id="publish">Publish site ↗</button> ·
+        <button id="unpublish">Unpublish</button>
+      </div>
+      <a id="advanced" hidden href="/studio/"
+        >Import your ZIP in Advanced Studio ↗</a
+      >
+      <input
+        id="url"
+        type="url"
+        aria-label="Published address"
+        placeholder="https://your-site.com"
+      />
+      <button id="qr">Create QR code</button>
+      <a id="card" hidden download="openstar-qr.png"
+        ><img alt="Download QR code" /><br />Save QR ↓</a
+      >
       <p id="status" role="status">
         Export a ZIP to save your work or publish it.
       </p>

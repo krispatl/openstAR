@@ -226,3 +226,21 @@ button:disabled {
     padding: 8px 12px;
   }
 }
+aside input:is([type="url"], [type="password"], #slug) {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+#card img {
+  width: 140px;
+}
+#card:not([hidden]) {
+  display: block;
+}
+#advanced:not([hidden]) {
+  display: block;
+  margin-bottom: 12px;
+}

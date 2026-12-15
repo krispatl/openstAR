@@ -6,11 +6,14 @@
   "author": "Constellation Labs at Espronceda",
   "scripts": {
     "start": "node build.mjs --serve",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "publish-site": "npm run build && node publish.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@8thwall/engine": "0.1.0",
     "fflate": "0.8.2",
+    "qrcode": "1.5.4",
     "three": "0.158.0"
   },
   "devDependencies": {

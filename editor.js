@@ -1,4 +1,6 @@
 import * as T from "three";
+import QRCode from "qrcode";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import { artwork, light } from "./scene.js";
 const $ = (id) => document.getElementById(id);
@@ -176,7 +178,15 @@ function download(data, name) {
 }
 $("print").onclick = () => download(jpeg, "target.jpg");
 async function task(fn) {
-  const controls = ["export", "pick", "model", "open"].map($);
+  const controls = [
+    "export",
+    "pick",
+    "model",
+    "open",
+    "publish",
+    "unpublish",
+    "qr",
+  ].map($);
   controls.forEach((b) => (b.disabled = true));
   try {
     await fn();
@@ -250,7 +260,60 @@ choose("open", ".zip", async (file) => {
   for (const k of ["spin", "play"]) $(k).checked = q[k];
   $("status").textContent = "Project reopened.";
 });
-$("export").onclick = () =>
+if (location.pathname === "/studio/quick/index.html")
+  $("advanced").hidden = false;
+if (location.pathname === "/" || location.pathname === "/index.html")
+  fetch("./api/studio")
+    .then((r) => r.json())
+    .then((r) => {
+      $("publisher").hidden = !r.publisher;
+    })
+    .catch(() => {});
+async function qr() {
+  const url = new URL($("url").value);
+  if (!["https:", "http:"].includes(url.protocol))
+    throw Error("Enter a website address.");
+  const image = await QRCode.toDataURL(url.href, { width: 1024, margin: 4 });
+  $("card").href = $("card").querySelector("img").src = image;
+  $("card").hidden = false;
+  $("status").textContent =
+    url.hostname === "127.0.0.1" || url.hostname === "localhost"
+      ? "Local preview only. Use public HTTPS for phone access."
+      : "Scan to open the website. Use the separate print for tracking.";
+}
+$("url").oninput = () => {
+  $("card").hidden = true;
+};
+$("qr").onclick = () => task(qr);
+async function publish(body) {
+  const slug = $("slug").value.trim();
+  if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(slug))
+    throw Error("Choose a lowercase URL slug.");
+  if (
+    !confirm(
+      (body ? "Publish or replace " : "Unpublish ") + "/show/" + slug + "/?",
+    )
+  )
+    return;
+  const response = await fetch("./api/projects/" + slug, {
+    method: body ? "PUT" : "DELETE",
+    headers: { Authorization: "Bearer " + $("key").value },
+    body,
+  });
+  if (!response.ok) throw Error(await response.text());
+  $("card").hidden = true;
+  $("url").value = "";
+  if (!body) {
+    $("status").textContent = "Site unpublished.";
+    return;
+  }
+  $("url").value = new URL((await response.json()).url, location.origin).href;
+  await qr();
+}
+$("unpublish").onclick = () => task(() => publish());
+$("publish").onclick = () => pack(true);
+$("export").onclick = () => pack(false);
+const pack = (online) =>
   task(async () => {
     $("status").textContent = "Packing the website…";
     const files = {};
@@ -306,6 +369,63 @@ $("export").onclick = () =>
       updated: Date.now(),
     };
     const title = $("title").value.trim() || "Untitled";
+    // The studio uses print width as its unit. Preserve the normalized model pivot.
+    const fit = art.root.children[0].children[0];
+    if (!bytes) {
+      files["art.glb"] = new Uint8Array(
+        await new GLTFExporter().parseAsync(fit.children[0], { binary: true }),
+      );
+    }
+    files["manifest.json"] = strToU8(
+      JSON.stringify(
+        {
+          version: 1,
+          title,
+          tracking: {
+            provider: "8thwall",
+            engineSrc: "engine/xr.js",
+            imageTargetData: ["print.json"],
+          },
+          targets: [
+            {
+              id: "print",
+              image: "target.jpg",
+              aspect: 4 / 3,
+              content: [
+                {
+                  id: "placement",
+                  type: "group",
+                  name: "Placement",
+                  transform: {
+                    position: [p.x, p.y, p.z].map((n) => n / 0.75),
+                    rotation: [p.tilt, p.turn, p.roll],
+                    scale: p.size / 0.75,
+                  },
+                  behaviors: $("spin").checked
+                    ? [{ type: "spin", speed: 31.51 }]
+                    : [],
+                },
+                {
+                  id: "art",
+                  parent: "placement",
+                  type: "model",
+                  name: title,
+                  src: "art.glb",
+                  animation: { autoplay: $("play").checked },
+                  transform: {
+                    position: fit.position.toArray(),
+                    scale: fit.scale.x,
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    );
+    files["print.json"] = strToU8(JSON.stringify(target));
     files["project.json"] = strToU8(
       JSON.stringify(
         {
@@ -321,10 +441,9 @@ $("export").onclick = () =>
         2,
       ),
     );
-    download(
-      zipSync(files, { level: 1 }),
-      (title.replace(/[^a-z0-9]+/gi, "-") || "art") + ".zip",
-    );
+    const zip = zipSync(files, { level: 1 });
+    if (online) return publish(zip);
+    download(zip, (title.replace(/[^a-z0-9]+/gi, "-") || "art") + ".zip");
     $("status").textContent =
       "ZIP ready. Upload the extracted files to an HTTPS host. Keep this ZIP to edit again.";
   });

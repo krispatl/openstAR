@@ -15,6 +15,7 @@ writeFileSync(
     "node_modules/three/",
     "node_modules/@8thwall/engine/",
     "node_modules/fflate/",
+    "node_modules/qrcode/",
   ]
     .map((path) => path + "\n" + readFileSync(path + "LICENSE", "utf8"))
     .join("\n\n"),
