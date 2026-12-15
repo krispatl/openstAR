@@ -1,0 +1,133 @@
+/* Tether viewer chrome. Override any --tether-* variable on .tether-root. */
+.tether-root {
+  --tether-accent: #00f0ff;
+  --tether-magenta: #ff2bd6;
+  --tether-amber: #ffb000;
+  --tether-void: #050508;
+  --tether-ink: #e8f7ff;
+  --tether-dim: rgba(232, 247, 255, 0.55);
+  --tether-font: 'Space Grotesk', system-ui, sans-serif;
+  --tether-mono: 'Space Mono', ui-monospace, monospace;
+  position: relative;
+  overflow: hidden;
+  background: var(--tether-void);
+  color: var(--tether-ink);
+  font-family: var(--tether-font);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tether-background,
+.tether-canvas,
+.tether-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tether-background { z-index: 0; overflow: hidden; }
+.tether-canvas { z-index: 1; display: block; }
+.tether-overlay { z-index: 2; pointer-events: none; }
+.tether-overlay .tether-ui-interactive { pointer-events: auto; }
+.tether-hidden { display: none !important; }
+
+.tether-mock-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 60%, rgba(0, 240, 255, 0.07), transparent 60%),
+    linear-gradient(rgba(232, 247, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(232, 247, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--tether-void);
+}
+
+/* scanline grain over everything, very light */
+.tether-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.tether-mono { font-family: var(--tether-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.tether-dim { color: var(--tether-dim); }
+.tether-magenta { color: var(--tether-magenta); }
+
+.tether-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.tether-start {
+  top: auto;
+  bottom: max(48px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+.tether-title {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--tether-accent) 50%, transparent);
+}
+.tether-btn {
+  font: 500 15px/1 var(--tether-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tether-void);
+  background: var(--tether-accent);
+  border: 0;
+  border-radius: 2px;
+  padding: 16px 40px;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--tether-accent), 0 0 32px color-mix(in srgb, var(--tether-accent) 45%, transparent);
+}
+.tether-btn:active { transform: scale(0.98); }
+.tether-credits { max-width: 280px; line-height: 1.6; }
+
+.tether-bar { width: 100%; height: 2px; background: rgba(232, 247, 255, 0.12); overflow: hidden; }
+.tether-bar-fill { height: 100%; width: 0; background: var(--tether-accent); transition: width 0.2s; box-shadow: 0 0 12px var(--tether-accent); }
+
+.tether-scan { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.tether-reticle { position: relative; width: min(62vw, 300px); aspect-ratio: 3 / 4; }
+.tether-corner { position: absolute; width: 28px; height: 28px; border: 2px solid var(--tether-accent); filter: drop-shadow(0 0 6px var(--tether-accent)); }
+.tether-corner.tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.tether-corner.tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.tether-corner.bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.tether-corner.br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.tether-sweep {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tether-accent), transparent);
+  box-shadow: 0 0 14px var(--tether-accent);
+  animation: tether-sweep 2.4s ease-in-out infinite;
+}
+@keyframes tether-sweep { 0%, 100% { top: 8%; opacity: 0.2; } 50% { top: 92%; opacity: 1; } }
+.tether-hint {
+  font-size: 14px;
+  padding: 8px 14px;
+  background: rgba(5, 5, 8, 0.55);
+  backdrop-filter: blur(6px);
+  border-left: 2px solid var(--tether-accent);
+}
+.tether-err-msg { font-size: 15px; line-height: 1.5; }
+.tether-telemetry {
+  position: absolute;
+  left: 12px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  font-size: 9px;
+  color: var(--tether-dim);
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) { .tether-sweep { animation: none; top: 50%; } }

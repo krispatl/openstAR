@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "id": "test-card",
+  "title": "Tether Test Card",
+  "tracking": {
+    "provider": "mindar",
+    "targetsFile": "assets/targets.mind",
+    "maxTrack": 1
+  },
+  "targets": [
+    {
+      "id": "poster",
+      "name": "Test card 01",
+      "image": "assets/poster.jpg",
+      "aspect": 1.3333,
+      "physicalWidthCm": 30,
+      "onLost": "fade",
+      "smoothing": 0.35,
+      "gestures": { "rotate": true, "scale": true },
+      "content": [
+        {
+          "id": "signal",
+          "type": "particles",
+          "name": "Signal field",
+          "particles": {
+            "preset": "signal",
+            "maxParticles": 1500,
+            "rate": 160,
+            "lifetime": [1.4, 2.6],
+            "shape": "plane",
+            "shapeSize": [1, 1.333, 0],
+            "direction": [0, 0, 1],
+            "speed": [0.04, 0.12],
+            "spread": 0.08,
+            "gravity": [0, 0, 0.02],
+            "drag": 0,
+            "turbulence": 0.015,
+            "turbulenceScale": 9,
+            "size": [0.012, 0],
+            "colorStart": "#00f0ff",
+            "colorEnd": "#ff2bd6",
+            "opacity": [1, 0],
+            "blending": "additive",
+            "space": "local"
+          }
+        },
+        {
+          "id": "halo",
+          "type": "primitive",
+          "name": "Halo ring",
+          "shape": "torus",
+          "color": "#05060a",
+          "emissive": "#00f0ff",
+          "metalness": 0.2,
+          "roughness": 0.4,
+          "transform": { "position": [0.12, 0.187, 0], "scale": [2.4, 2.4, 1] },
+          "behaviors": [
+            { "type": "spin", "axis": [0, 0, 1], "speed": 40 },
+            { "type": "appear", "effect": "scale", "duration": 0.7 }
+          ]
+        },
+        {
+          "id": "crystal",
+          "type": "model",
+          "name": "Crystal",
+          "src": "assets/crystal.glb",
+          "transform": { "position": [0.12, 0.187, 0.02], "scale": 1.4 },
+          "behaviors": [
+            { "type": "bob", "axis": [0, 0, 1], "amplitude": 0.025, "speed": 0.5 },
+            { "type": "appear", "effect": "rise", "duration": 0.9, "delay": 0.2 },
+            { "type": "tap", "action": "burst", "value": "sparks", "count": 260 }
+          ]
+        },
+        {
+          "id": "sparks",
+          "type": "particles",
+          "name": "Tap sparks",
+          "transform": { "position": [0.12, 0.187, 0.14] },
+          "particles": {
+            "preset": "sparks",
+            "maxParticles": 2500,
+            "rate": 0,
+            "lifetime": [0.4, 1],
+            "shape": "point",
+            "direction": [0, 0, 1],
+            "speed": [0.4, 1.2],
+            "spread": 0.9,
+            "gravity": [0, -1.2, 0],
+            "drag": 1.2,
+            "size": [0.02, 0],
+            "colorStart": "#fff6c2",
+            "colorEnd": "#ffb000",
+            "blending": "additive",
+            "space": "world"
+          }
+        },
+        {
+          "id": "headline",
+          "type": "text",
+          "name": "Headline",
+          "text": "TRANSMISSION RECEIVED",
+          "size": 0.055,
+          "color": "#e8f7ff",
+          "glow": 0.4,
+          "maxWidth": 1.2,
+          "transform": { "position": [0, 0.78, 0.02] },
+          "behaviors": [{ "type": "appear", "effect": "fade", "duration": 1.2, "delay": 0.4 }]
+        },
+        {
+          "id": "orb",
+          "type": "video",
+          "name": "Stacked-alpha orb",
+          "src": "assets/orb-stacked.mp4",
+          "width": 0.36,
+          "alpha": "stacked",
+          "transform": { "position": [-0.27, -0.12, 0.06] },
+          "behaviors": [{ "type": "tap", "action": "toggleVideo" }]
+        }
+      ]
+    }
+  ],
+  "scene": { "ambient": 0.5, "directional": 1.8, "environment": "studio", "toneMapping": "neutral" },
+  "ui": {
+    "title": "Tether Test Card",
+    "startLabel": "Open channel",
+    "scanHint": "Point your camera at the test card",
+    "accent": "#00f0ff",
+    "credits": "tether // modular webar kit"
+  }
+}

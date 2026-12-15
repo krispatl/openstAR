@@ -1,0 +1,36 @@
+{
+  "name": "openstar-advanced",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Modular WebAR kit: image markers, content loading, particles, placement, and a small backend + studio.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev -w @tether/server",
+    "dev:studio": "npm run dev -w @tether/studio",
+    "dev:viewer": "npm run dev -w @tether/viewer",
+    "build": "npm run build -w @tether/engine && npm run build -w @tether/viewer && npm run build -w @tether/studio && npm run build -w @tether/server",
+    "start": "npm run start -w @tether/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "seed": "node scripts/seed-demo.mjs",
+    "prebuild": "node scripts/prepare-quick.mjs",
+    "predev": "node scripts/prepare-quick.mjs",
+    "test:exchange": "node --import tsx tests/e2e/quick.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "playwright": "^1.64.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT"
+}

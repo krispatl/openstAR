@@ -1,0 +1,40 @@
+{
+  "name": "@tether/engine",
+  "version": "0.1.0",
+  "description": "Tether WebAR runtime: tracker adapters, anchors, content, particles, placement, behaviors.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./manifest": {
+      "types": "./src/manifest/schema.ts",
+      "default": "./src/manifest/schema.ts"
+    },
+    "./style.css": "./src/ui/overlay.css",
+    "./copy-decoders": "./scripts/copy-decoders.mjs",
+    "./fonts.css": "./src/ui/fonts.css"
+  },
+  "files": [
+    "src",
+    "vendor",
+    "scripts",
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
+    "three": "^0.186.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "vite": "^8.3.4"
+  }
+}

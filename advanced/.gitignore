@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+*.log
+.env
+.DS_Store
+tests/e2e/.out/
+apps/viewer/public/decoders/
+apps/studio/public/decoders/
+
+apps/studio/public/quick/
+apps/viewer/public/_tether/engine/
